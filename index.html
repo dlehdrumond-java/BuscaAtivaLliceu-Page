@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Busca Ativa — Web</title>
+    <style>
+        /* ===== Cinza Premium theme ===== */
+        
+         :root {
+            --bg: #303437;
+            --panel: #40454A;
+            --accent: #5A6168;
+            --card: #2E3134;
+            --muted: #BFC4C8;
+            --white: #FFFFFF;
+            --success: #2ECC71;
+            --danger: #FF6B6B;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+        
+        * {
+            box-sizing: border-box;
+            font-family: Inter, Segoe UI, Arial, sans-serif
+        }
+        
+        body {
+            margin: 0;
+            background: linear-gradient(180deg, #26292b 0%, #1f2123 100%);
+            color: var(--muted);
+            height: 100vh;
+            display: flex;
+        }
+        
+        .sidebar {
+            width: 230px;
+            background: var(--panel);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border-right: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        
+        .brand {
+            color: var(--white);
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 14px
+        }
+        
+        .btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            width: 100%;
+            font-weight: 600;
+        }
+        
+        .btn:hover {
+            background: #6f757a
+        }
+        
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .topbar {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            background: var(--panel);
+        }
+        
+        .search {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .search input {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 0;
+            width: 320px;
+            background: var(--glass);
+            color: var(--muted)
+        }
+        
+        .content {
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start
+        }
+        
+        .card {
+            background: var(--card);
+            padding: 14px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+            min-width: 0
+        }
+        
+        .table-wrap {
+            flex: 1;
+            overflow: auto;
+            max-height: 70vh
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: var(--muted)
+        }
+        
+        thead th {
+            background: linear-gradient(180deg, #3b3f43, #323539);
+            color: var(--white);
+            padding: 10px;
+            position: sticky;
+            top: 0;
+            font-weight: 700
+        }
+        
+        tbody td {
+            padding: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03)
+        }
+        
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02)
+        }
+        
+        .small {
+            font-size: 12px;
+            color: #9aa0a5
+        }
+        
+        .actions button {
+            margin-right: 6px
+        }
+        
+        .accent {
+            color: var(--white);
+            background: linear-gradient(90deg, #4b5560, #5f666b);
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: none;
+            color: #fff;
+            font-weight: 700
+        }
+        
+        .muted {
+            color: #9aa0a5
+        }
+        
+        .status-chip {
+            padding: 6px 8px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 12px
+        }
+        
+        .s-falt {
+            background: #6b7280;
+            color: white
+        }
+        
+        .s-acomp {
+            background: #f59e0b;
+            color: #111
+        }
+        
+        .s-ret {
+            background: #10b981;
+            color: white
+        }
+        
+        .right-col {
+            width: 360px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+        
+        label {
+            display: block;
+            font-size: 12px;
+            color: #9aa0a5;
+            margin-bottom: 6px
+        }
+        
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 0;
+            background: var(--glass);
+            color: var(--muted)
+        }
+        
+        .row {
+            display: flex;
+            gap: 12px
+        }
+        
+        .modal {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.5)
+        }
+        
+        .modal .card {
+            width: 720px;
+            max-width: 95%
+        }
+        
+        .hidden {
+            display: none
+        }
+        
+        .top-actions {
+            display: flex;
+            gap: 8px
+        }
+        
+        footer {
+            padding: 12px;
+            text-align: center;
+            color: #8f969a;
+            font-size: 12px
+        }
+        
+        .link {
+            color: #9fc5ff;
+            cursor: pointer
+        }
+        
+        .file {
+            display: none
+        }
+        
+        .kbd {
+            padding: 2px 6px;
+            border-radius: 6px;
+            background: #222;
+            color: #ddd;
+            font-size: 12px
+        }
+        
+        @media(max-width:900px) {
+            .sidebar {
+                display: none
+            }
+            .right-col {
+                display: none
+            }
+            .search input {
+                width: 160px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="brand">BUSCA ATIVA</div>
+        <button class="btn" id="btn-dashboard">Dashboard</button>
+        <button class="btn" id="btn-new">Cadastrar Aluno</button>
+        <button class="btn" id="btn-absence">Registrar Ausência</button>
+        <button class="btn" id="btn-action">Registrar Ação</button>
+        <button class="btn" id="btn-status">Atualizar Status</button>
+        <button class="btn" id="btn-history">Ver Histórico</button>
+        <div style="flex:1"></div>
+        <div class="small muted">Usuário:</div>
+        <div id="userLabel" class="small" style="font-weight:700;color:#fff">—</div>
+        <div style="height:6px"></div>
+        <div class="row">
+            <button class="btn" id="btn-save" style="background:#2b7a78">Salvar</button>
+            <button class="btn" id="btn-export" style="background:#5E5E5E">Export</button>
+        </div>
+        <div style="height:8px"></div>
+        <input type="file" id="fileImport" class="file" />
+        <button class="btn" id="btn-import" style="background:#5E5E5E">Import</button>
+    </div>
+
+    <div class="main">
+        <div class="topbar">
+            <div class="search">
+                <input id="q" placeholder="Buscar por nome, turma, responsável..." />
+                <button class="accent" id="btn-search">Buscar</button>
+            </div>
+            <div class="top-actions">
+                <button class="btn" id="btn-login" style="background:#333">Login</button>
+                <button class="btn" id="btn-clear" style="background:#4b2a2a">Limpar dados</button>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="card" style="flex:1">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                    <div>
+                        <div style="font-size:18px;color:#fff;font-weight:700">Alunos</div>
+                        <div class="small muted">Lista de alunos cadastrados</div>
+                    </div>
+                    <div class="small muted">Total: <span id="total">0</span></div>
+                </div>
+
+                <div class="table-wrap card" style="padding:0;">
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th style="width:60px">ID</th>
+                                <th>Nome</th>
+                                <th>Turma</th>
+                                <th>Responsável</th>
+                                <th>Telefone</th>
+                                <th>Status</th>
+                                <th style="width:160px">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="right-col">
+                <div class="card">
+                    <div style="font-weight:700;color:#fff">Novo Aluno</div>
+                    <div class="small muted">Adicione rápido um aluno</div>
+                    <div style="height:8px"></div>
+                    <label>Nome</label><input id="form-name" />
+                    <label>Turma</label><input id="form-turma" />
+                    <label>Responsável</label><input id="form-resp" />
+                    <label>Telefone</label><input id="form-tel" />
+                    <div style="height:8px"></div>
+                    <button class="accent" id="form-add">Adicionar</button>
+                </div>
+
+                <div class="card">
+                    <div style="font-weight:700;color:#fff">Resumo</div>
+                    <div class="small muted">Visão rápida</div>
+                    <div style="height:10px"></div>
+                    <div class="small">Faltando: <span id="count-falt">0</span></div>
+                    <div class="small">Em acompanhamento: <span id="count-acomp">0</span></div>
+                    <div class="small">Retornou: <span id="count-ret">0</span></div>
+                </div>
+
+                <div class="card">
+                    <div style="font-weight:700;color:#fff">Export / Import</div>
+                    <div class="small muted">Faça backup dos dados</div>
+                    <div style="height:8px"></div>
+                    <button class="btn" id="btn-export2" style="background:#3b6b8f">Exportar JSON</button>
+                    <div style="height:8px"></div>
+                    <button class="btn" id="btn-import2" style="background:#6b5e3f">Importar JSON</button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="small muted">Desenvolvido pra apresentação — roda offline. Usuário padrão: <span class="kbd">admin</span> / <span class="kbd">admin</span></footer>
+    </div>
+
+    <!-- Modal container -->
+    <div id="modalRoot" class="hidden"></div>
+
+    <script>
+        /* ===== App logic ===== */
+        const LS_USERS = 'ba_users_v1';
+        const LS_STUDS = 'ba_students_v1';
+
+        let users = [];
+        let students = []; // each: {id,name,turma,responsavel,telefone,status,history: [{tipo,desc,ts}]}
+        let currentUser = null;
+
+        /* Utilities */
+        const el = id => document.getElementById(id);
+        const now = () => new Date().toISOString().replace('T', ' ').slice(0, 19);
+        const saveAll = () => {
+            localStorage.setItem(LS_USERS, JSON.stringify(users));
+            localStorage.setItem(LS_STUDS, JSON.stringify(students));
+            toast('Salvo localmente');
+            render();
+        };
+        const loadAll = () => {
+            const u = localStorage.getItem(LS_USERS);
+            const s = localStorage.getItem(LS_STUDS);
+            users = u ? JSON.parse(u) : [{
+                username: 'admin',
+                password: 'admin'
+            }];
+            students = s ? JSON.parse(s) : [];
+            render();
+        };
+        const toast = (t) => {
+            console.log('[TOAST]', t);
+            // simple ephemeral indicator
+            const tmp = document.createElement('div');
+            tmp.textContent = t;
+            Object.assign(tmp.style, {
+                position: 'fixed',
+                right: '20px',
+                bottom: '20px',
+                background: '#111',
+                color: '#fff',
+                padding: '10px 14px',
+                borderRadius: '8px',
+                zIndex: 9999
+            });
+            document.body.appendChild(tmp);
+            setTimeout(() => tmp.remove(), 1500);
+        };
+
+        /* Rendering */
+        function render() {
+            const tbody = document.querySelector('#studentsTable tbody');
+            tbody.innerHTML = '';
+            const q = (el('q').value || '').toLowerCase().trim();
+            let countF = 0,
+                countA = 0,
+                countR = 0;
+            students.slice().sort((a, b) => a.id - b.id).forEach(s => {
+                if (q && !(
+                        String(s.id).includes(q) ||
+                        (s.nome || '').toLowerCase().includes(q) ||
+                        (s.turma || '').toLowerCase().includes(q) ||
+                        (s.responsavel || '').toLowerCase().includes(q)
+                    )) return;
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+      <td>${s.id}</td>
+      <td>${escapeHtml(s.nome)}</td>
+      <td>${escapeHtml(s.turma)}</td>
+      <td>${escapeHtml(s.responsavel)}</td>
+      <td>${escapeHtml(s.telefone)}</td>
+      <td>${statusChip(s.status)}</td>
+      <td class="actions small">
+        <button data-id="${s.id}" class="action-view">Ver</button>
+        <button data-id="${s.id}" class="action-edit">Editar</button>
+        <button data-id="${s.id}" class="action-del" style="color:${'#ff6b6b'}">Remover</button>
+      </td>
+    `;
+                tbody.appendChild(tr);
+                if (s.status === 'Faltando') countF++;
+                else if (s.status === 'Em acompanhamento') countA++;
+                else if (s.status === 'Retornou') countR++;
+            });
+            el('total').textContent = students.length;
+            el('count-falt').textContent = countF;
+            el('count-acomp').textContent = countA;
+            el('count-ret').textContent = countR;
+
+            // bind actions
+            document.querySelectorAll('.action-view').forEach(b => b.onclick = () => viewHistory(+b.dataset.id));
+            document.querySelectorAll('.action-edit').forEach(b => b.onclick = () => editStudent(+b.dataset.id));
+            document.querySelectorAll('.action-del').forEach(b => b.onclick = () => deleteStudent(+b.dataset.id));
+        }
+
+        /* Helpers */
+        function statusChip(st) {
+            if (!st) st = 'Faltando';
+            const cls = st === 'Faltando' ? 's-falt' : (st === 'Em acompanhamento' ? 's-acomp' : 's-ret');
+            return `<span class="status-chip ${cls}">${st}</span>`;
+        }
+
+        function escapeHtml(s) {
+            if (!s) return '';
+            return String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+        }
+
+        /* Actions */
+        function addStudentQuick() {
+            const nome = el('form-name').value.trim();
+            if (!nome) {
+                alert('Nome obrigatório');
+                return;
+            }
+            const turma = el('form-turma').value.trim();
+            const resp = el('form-resp').value.trim();
+            const tel = el('form-tel').value.trim();
+            const id = (students.reduce((m, x) => Math.max(m, x.id), 0) || 0) + 1;
+            students.push({
+                id,
+                nome,
+                turma,
+                responsavel: resp,
+                telefone: tel,
+                status: 'Faltando',
+                history: [{
+                    tipo: 'HIST',
+                    desc: 'Cadastrado',
+                    ts: now()
+                }]
+            });
+            el('form-name').value = '';
+            el('form-turma').value = '';
+            el('form-resp').value = '';
+            el('form-tel').value = '';
+            saveAll();
+        }
+
+        function openModal(html) {
+            const root = el('modalRoot');
+            root.innerHTML = `<div class="modal"><div class="card">${html}</div></div>`;
+            root.classList.remove('hidden');
+            root.onclick = (e) => {
+                if (e.target === root) {
+                    root.classList.add('hidden');
+                    root.innerHTML = '';
+                }
+            };
+        }
+
+        function closeModal() {
+            const root = el('modalRoot');
+            root.classList.add('hidden');
+            root.innerHTML = '';
+        }
+
+        /* CRUD */
+        function newStudentDialog() {
+            openModal(`
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <h3 style="color:#fff">Cadastrar Aluno</h3>
+      <label>Nome</label><input id="m-name" />
+      <label>Turma</label><input id="m-turma" />
+      <label>Responsável</label><input id="m-resp" />
+      <label>Telefone</label><input id="m-tel" />
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button id="m-cancel" class="btn">Cancelar</button>
+        <button id="m-save" class="accent">Salvar</button>
+      </div>
+    </div>
+  `);
+            el('m-cancel').onclick = () => closeModal();
+            el('m-save').onclick = () => {
+                const nome = el('m-name').value.trim();
+                if (!nome) {
+                    alert('Nome obrigatório');
+                    return;
+                }
+                const id = (students.reduce((m, x) => Math.max(m, x.id), 0) || 0) + 1;
+                students.push({
+                    id,
+                    nome,
+                    turma: el('m-turma').value.trim(),
+                    responsavel: el('m-resp').value.trim(),
+                    telefone: el('m-tel').value.trim(),
+                    status: 'Faltando',
+                    history: [{
+                        tipo: 'HIST',
+                        desc: 'Cadastrado',
+                        ts: now()
+                    }]
+                });
+                saveAll();
+                closeModal();
+            };
+        }
+
+        function editStudent(id) {
+            const s = students.find(x => x.id === id);
+            if (!s) {
+                alert('Aluno não encontrado');
+                return;
+            }
+            openModal(`
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <h3 style="color:#fff">Editar Aluno — ID ${s.id}</h3>
+      <label>Nome</label><input id="m-name" value="${escapeHtml(s.nome)}" />
+      <label>Turma</label><input id="m-turma" value="${escapeHtml(s.turma)}" />
+      <label>Responsável</label><input id="m-resp" value="${escapeHtml(s.responsavel)}" />
+      <label>Telefone</label><input id="m-tel" value="${escapeHtml(s.telefone)}" />
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button id="m-cancel" class="btn">Cancelar</button>
+        <button id="m-save" class="accent">Salvar</button>
+      </div>
+    </div>
+  `);
+            el('m-cancel').onclick = () => closeModal();
+            el('m-save').onclick = () => {
+                s.nome = el('m-name').value.trim();
+                s.turma = el('m-turma').value.trim();
+                s.responsavel = el('m-resp').value.trim();
+                s.telefone = el('m-tel').value.trim();
+                s.history = s.history || [];
+                s.history.push({
+                    tipo: 'HIST',
+                    desc: 'Editado',
+                    ts: now()
+                });
+                saveAll();
+                closeModal();
+            };
+        }
+
+        function deleteStudent(id) {
+            if (!confirm('Remover aluno?')) return;
+            students = students.filter(x => x.id !== id);
+            saveAll();
+        }
+
+        function viewHistory(id) {
+            const s = students.find(x => x.id === id);
+            if (!s) {
+                alert('Aluno não encontrado');
+                return;
+            }
+            const rows = (s.history || []).map(h => `<div style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.03)"><div style="font-weight:700;color:#fff">${escapeHtml(h.tipo)} — <span class="small muted">${escapeHtml(h.ts||h.ts||'')}</span></div><div style="margin-top:6px">${escapeHtml(h.desc)}</div></div>`).join('');
+            openModal(`<div style="display:flex;flex-direction:column;gap:8px">
+    <h3 style="color:#fff">${escapeHtml(s.nome)} — Histórico</h3>
+    <div style="max-height:360px;overflow:auto;padding-right:6px">${rows || '<div class="small muted">Sem histórico</div>'}</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button id="m-close" class="btn">Fechar</button>
+    </div>
+  </div>`);
+            el('m-close').onclick = () => closeModal();
+        }
+
+        function registerAbsenceDialog() {
+            const id = prompt('ID do aluno para registrar ausência:');
+            if (!id) return;
+            const s = students.find(x => x.id === +id);
+            if (!s) {
+                alert('Aluno não encontrado');
+                return;
+            }
+            const motivo = prompt('Motivo da ausência:');
+            if (!motivo) return;
+            s.history = s.history || [];
+            s.history.push({
+                tipo: 'Ausência',
+                desc: motivo,
+                ts: now()
+            });
+            s.status = 'Faltando';
+            saveAll();
+        }
+
+        function registerActionDialog() {
+            const id = prompt('ID do aluno para registrar ação:');
+            if (!id) return;
+            const s = students.find(x => x.id === +id);
+            if (!s) {
+                alert('Aluno não encontrado');
+                return;
+            }
+            const tipos = ['Ligação', 'Visita', 'Recado', 'Retorno', 'Resolução', 'Outro'];
+            const tipo = prompt('Tipo (' + tipos.join('/') + '):', 'Ligação');
+            if (!tipo) return;
+            const desc = prompt('Descrição:');
+            if (!desc) return;
+            s.history = s.history || [];
+            s.history.push({
+                tipo: tipo,
+                desc: desc,
+                ts: now()
+            });
+            if (tipo.toLowerCase() === 'retorno' || tipo.toLowerCase() === 'resolução') s.status = 'Retornou';
+            else s.status = 'Em acompanhamento';
+            saveAll();
+        }
+
+        function updateStatusDialog() {
+            const id = prompt('ID do aluno para atualizar status:');
+            if (!id) return;
+            const s = students.find(x => x.id === +id);
+            if (!s) {
+                alert('Aluno não encontrado');
+                return;
+            }
+            const novo = prompt('Novo status (Faltando / Em acompanhamento / Retornou):', s.status);
+            if (!novo) return;
+            s.history = s.history || [];
+            s.history.push({
+                tipo: 'Status',
+                desc: `Status alterado para ${novo}`,
+                ts: now()
+            });
+            s.status = novo;
+            saveAll();
+        }
+
+        /* Login */
+        function showLogin() {
+            openModal(`<div style="display:flex;flex-direction:column;gap:8px">
+    <h3 style="color:#fff">Login</h3>
+    <label>Usuário</label><input id="u-user" />
+    <label>Senha</label><input id="u-pass" type="password" />
+    <div style="display:flex;justify-content:flex-end;gap:8px">
+      <button id="u-cancel" class="btn">Cancelar</button>
+      <button id="u-login" class="accent">Entrar</button>
+    </div>
+  </div>`);
+            el('u-cancel').onclick = () => closeModal();
+            el('u-login').onclick = () => {
+                const u = el('u-user').value.trim(),
+                    p = el('u-pass').value;
+                const found = users.find(x => x.username === u && x.password === p);
+                if (found) {
+                    currentUser = found;
+                    el('userLabel').textContent = currentUser.username;
+                    toast('Logado');
+                    closeModal();
+                } else alert('Credenciais inválidas');
+            };
+        }
+
+        /* Export / Import */
+        function exportJSON() {
+            const payload = {
+                users,
+                students,
+                exportedAt: now()
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], {
+                type: 'application/json'
+            });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'busca-ativa-backup.json';
+            a.click();
+            URL.revokeObjectURL(a.href);
+        }
+
+        function importJSONFile(file) {
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (Array.isArray(parsed.users) && Array.isArray(parsed.students)) {
+                        users = parsed.users;
+                        students = parsed.students;
+                        saveAll();
+                        toast('Importado com sucesso');
+                    } else alert('Arquivo inválido');
+                } catch (err) {
+                    alert('Erro ao importar: ' + err.message)
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        /* Init events */
+        document.addEventListener('click', e => {
+            if (e.target.matches('#btn-new')) newStudentDialog();
+            else if (e.target.matches('#btn-dashboard')) {
+                alert('Total de alunos: ' + students.length);
+            } else if (e.target.matches('#btn-save')) saveAll();
+            else if (e.target.matches('#btn-export') || e.target.matches('#btn-export2')) exportJSON();
+            else if (e.target.matches('#btn-import') || e.target.matches('#btn-import2')) el('fileImport').click();
+            else if (e.target.matches('#btn-login')) showLogin();
+            else if (e.target.matches('#btn-clear')) {
+                if (confirm('Limpar todos os dados?')) {
+                    users = [{
+                        username: 'admin',
+                        password: 'admin'
+                    }];
+                    students = [];
+                    saveAll();
+                }
+            } else if (e.target.matches('#btn-absence')) registerAbsenceDialog();
+            else if (e.target.matches('#btn-action')) registerActionDialog();
+            else if (e.target.matches('#btn-status')) updateStatusDialog();
+            else if (e.target.matches('#btn-history')) {
+                const id = prompt('ID do aluno para ver histórico:');
+                if (id) viewHistory(+id);
+            }
+        });
+
+        el('form-add').addEventListener('click', addStudentQuick);
+        el('btn-search').addEventListener('click', render);
+        el('q').addEventListener('input', render);
+        el('fileImport').addEventListener('change', (ev) => {
+            const f = ev.target.files[0];
+            if (!f) return;
+            importJSONFile(f);
+            ev.target.value = '';
+        });
+
+        /* load/store initially */
+        loadAll();
+
+        /* small fix: expose modalRoot */
+        if (!el('modalRoot')) {
+            const div = document.createElement('div');
+            div.id = 'modalRoot';
+            div.classList.add('hidden');
+            document.body.appendChild(div);
+        }
+        render();
+    </script>
+</body>
+
+</html>
